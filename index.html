@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelvin AI - Web3 AI Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="avatar-container" style="width: 50px; height: 50px;">
+                    <div class="avatar">
+                        <div class="avatar-eye left">
+                            <div class="avatar-pupil"></div>
+                        </div>
+                        <div class="avatar-eye right">
+                            <div class="avatar-pupil"></div>
+                        </div>
+                        <div class="avatar-mouth"></div>
+                    </div>
+                </div>
+                <div class="logo-text">Pelvin AI</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-outline"><i class="fas fa-wallet"></i> Connect Wallet</button>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="web3-badge">
+            <i class="fab fa-ethereum"></i> Web3 Enabled
+        </div>
+
+        <main>
+            <div class="main-content">
+                <div class="avatar-section">
+                    <div class="avatar-container">
+                        <div class="avatar">
+                            <div class="avatar-img"></div>
+                            <div class="avatar-eye left">
+                                <div class="avatar-pupil"></div>
+                            </div>
+                            <div class="avatar-eye right">
+                                <div class="avatar-pupil"></div>
+                            </div>
+                            <div class="avatar-mouth"></div>
+                        </div>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>Pelvin AI is online and ready to help</span>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <h3>About Pelvin AI</h3>
+                        <p style="margin-top: 10px; color: var(--gray); max-width: 400px;">
+                            Pelvin is a Web3-integrated AI assistant that can help you with blockchain technology, 
+                            smart contracts, cryptocurrency, and much more. Connect your wallet to unlock all features.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chat-section">
+                    <div class="chat-header">
+                        <div class="chat-title">Chat with Pelvin AI</div>
+                        <div class="chat-options">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message ai-message">
+                            Hello! I'm Pelvin AI, your Web3 assistant. How can I help you today?
+                        </div>
+                        <div class="message user-message">
+                            Can you explain what Web3 is?
+                        </div>
+                        <div class="message ai-message">
+                            Web3 represents the next evolution of the internet, decentralized using blockchain technology. It gives users control over their data, identity, and transactions without relying on central authorities.
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" class="input-field" placeholder="Type your message here...">
+                        <button class="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="feature-title">AI Assistant</div>
+                    <div class="feature-desc">Get answers to your questions about Web3, blockchain, and cryptocurrency</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="feature-title">Web3 Integration</div>
+                    <div class="feature-desc">Connect your wallet to access decentralized features and capabilities</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-title">Secure</div>
+                    <div class="feature-desc">Your data and conversations are encrypted and secure</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="feature-title">Fast</div>
+                    <div class="feature-desc">Get instant responses and real-time information</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2023 Pelvin AI. All rights reserved. Built with Web3 technology.</p>
+            <p style="margin-top: 10px;">
+                <i class="fab fa-github"></i>
+                <i class="fab fa-twitter" style="margin: 0 15px;"></i>
+                <i class="fab fa-discord"></i>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // Simple eye movement animation
+        document.addEventListener('mousemove', (e) => {
+            const eyes = document.querySelectorAll('.avatar-pupil');
+            eyes.forEach(eye => {
+                const eyeRect = eye.parentElement.getBoundingClientRect();
+                const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+                const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+                
+                const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+                const distance = Math.min(5, Math.sqrt(Math.pow(e.clientX - eyeCenterX, 2) + Math.pow(e.clientY - eyeCenterY, 2)) / 20);
+                
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance;
+                
+                eye.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
+            });
+        });
+
+        // Chat functionality
+        const chatMessages = document.querySelector('.chat-messages');
+        const chatInput = document.querySelector('.input-field');
+        const sendButton = document.querySelector('.send-btn');
+
+        sendButton.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function sendMessage() {
+    const message = chatInput.value.trim();
+    if (message) {
+        // Add user message
+        addMessage(message, 'user');
+        chatInput.value = '';
+
+        // Simulate AI response after a short delay
+        setTimeout(() => {
+            let response = "I'm not sure how to answer that. Can you try asking something related to Web3, blockchain, or emerging technologies?";
+
+            const msg = message.toLowerCase();
+
+            if (msg.includes('web3')) {
+                response = "Web3 represents the next generation of the internet, where applications are decentralized, users have ownership over their data, and value transfer is built into the web experience through blockchain and cryptocurrencies.";
+            } else if (msg.includes('nft')) {
+                response = "NFTs (Non-Fungible Tokens) are blockchain-based tokens that represent unique ownership of digital or physical assets. They enable provable scarcity, digital collectibles, and new creator economies.";
+            } else if (msg.includes('blockchain')) {
+                response = "A blockchain is a distributed and immutable ledger technology that records transactions securely across multiple computers, eliminating the need for central authorities. It’s the backbone of cryptocurrencies, DeFi, and many Web3 applications.";
+            } else if (msg.includes('cryptocurrency')) {
+                response = "Cryptocurrency is a decentralized form of digital money that leverages cryptography for security and operates on blockchain networks. Examples include Bitcoin, Ethereum, and stablecoins.";
+            } else if (msg.includes('smart contract')) {
+                response = "Smart contracts are self-executing programs that run on blockchains like Ethereum. They allow trustless automation of agreements without intermediaries, revolutionizing industries such as finance, supply chains, and gaming.";
+            } else if (msg.includes('dao')) {
+                response = "DAO (Decentralized Autonomous Organization) is a community-led entity governed by smart contracts and token holders. Decisions are made transparently and democratically on the blockchain.";
+            } else if (msg.includes('defi')) {
+                response = "DeFi (Decentralized Finance) is a blockchain-based financial system that removes intermediaries like banks. It enables peer-to-peer lending, borrowing, staking, yield farming, and decentralized exchanges.";
+            } else if (msg.includes('metaverse')) {
+                response = "The Metaverse is a persistent digital universe that merges virtual reality, augmented reality, and blockchain technology. It enables immersive experiences, digital economies, and new social interactions.";
+            } else if (msg.includes('layer 2')) {
+                response = "Layer 2 solutions are scaling technologies built on top of base blockchains (like Ethereum) to increase transaction speed and reduce costs. Examples include Optimistic Rollups, zk-Rollups, and Polygon.";
+            } else if (msg.includes('zk proof') || msg.includes('zero knowledge')) {
+                response = "Zero-Knowledge Proofs (ZKPs) allow one party to prove knowledge of certain information without revealing the actual data. This enhances privacy and scalability in Web3 applications.";
+            } else if (msg.includes('not known') || msg.includes('unknown')) {
+                response = "My creator has not added this to my module yet. Stay tuned for future updates.";
+            }
+
+            // Add AI response
+            addMessage(response, 'ai');
+        }, 1000);
+    }
+}
+
+        function addMessage(text, sender) {
+            const messageEl = document.createElement('div');
+            messageEl.classList.add('message');
+            messageEl.classList.add(sender === 'user' ? 'user-message' : 'ai-message');
+            messageEl.textContent = text;
+            
+            chatMessages.appendChild(messageEl);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    </script>
+</body>
+</html>
